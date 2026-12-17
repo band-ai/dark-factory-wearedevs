@@ -86,7 +86,7 @@ def run_stage(track: str, stage: str, base_url: str, out_dir: pathlib.Path,
         return rp.ERROR, 3
     log = out_dir / f"stage-{stage}.log"
     counts_path = out_dir / f"stage-{stage}.counts.json"
-    pytest_args = [str(path.relative_to(ROOT) if mode == dd.ISOLATED else path),
+    pytest_args = [path.relative_to(ROOT).as_posix() if mode == dd.ISOLATED else str(path),
                    "--base-url", base_url,
                    "-p", "harness.plugin",
                    "--rootdir", f"{track}/test" if mode == dd.ISOLATED
